@@ -1,14 +1,18 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
-<link rel="preload" as="image" href="ui/background-image.jpg">
-<link rel="preload" as="image" href="ui/study-room.jpg">
-<link rel="preload" as="image" href="ui/hall.jpg">
-<link rel="preload" as="image" href="ui/bedroom.jpg">
-<link rel="preload" as="image" href="ui/garden.jpg">
+<link rel="preload" as="image" href="UI/background-image.PNG">
+<link rel="preload" as="image" href="UI/study-room.PNG">
+<link rel="preload" as="image" href="UI/hall.jpg">
+<link rel="preload" as="image" href="UI/background-image.PNG">
+<link rel="preload" as="image" href="UI/background-image.PNG">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>皇帝模拟器 Kernel版</title>
+    <title>皇帝模拟器 手机版</title>
+    <meta name="theme-color" content="#2d1810">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="format-detection" content="telephone=no">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -18,7 +22,10 @@
             color: #f4e4c1;
             padding: 20px;
             min-height: 100vh;
+            min-height: 100dvh;
             overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
         }
 
         .container {
@@ -51,7 +58,7 @@
         /* ── 数值面板 ── */
         .stats {
             display: grid;
-            grid-template-columns: repeat(5, 1fr);
+            grid-template-columns: repeat(5, minmax(0, 1fr));
             gap: 10px;
             margin-bottom: 15px;
         }
@@ -236,119 +243,144 @@
             z-index: 20;
         }
 
-        .character-stage {
-            position: fixed;
-            left: calc(50% + 455px);
-            bottom: 0;
-            width: min(19vw, 300px);
-            height: min(72vh, 700px);
-            display: flex;
-            align-items: flex-end;
+        .mobile-badge {
+            display: inline-flex;
+            align-items: center;
             justify-content: center;
-            pointer-events: none;
-            z-index: 10;
-        }
-
-        .character-stage::before {
-            content: '';
-            position: absolute;
-            inset: 10% -10% 0;
-            background:
-                radial-gradient(circle at 50% 35%, rgba(244,228,193,0.20) 0%, rgba(244,228,193,0.08) 28%, rgba(244,228,193,0) 68%),
-                linear-gradient(180deg, rgba(16,8,3,0) 0%, rgba(16,8,3,0.08) 50%, rgba(16,8,3,0.30) 100%);
-            filter: blur(8px);
-            opacity: 0.9;
-        }
-
-        .character-stage-inner {
-            position: relative;
-            height: 100%;
-            width: 100%;
-            display: flex;
-            align-items: flex-end;
-            justify-content: center;
-            overflow: visible;
-        }
-
-        .character-meta {
-            position: absolute;
-            left: 50%;
-            bottom: 18px;
-            z-index: 2;
-            min-width: 120px;
-            max-width: 72%;
-            padding: 10px 18px;
-            border-radius: 16px;
-            background: linear-gradient(180deg, rgba(24,12,6,0.58) 0%, rgba(16,8,3,0.88) 100%);
-            border: 1px solid rgba(212,175,55,0.22);
-            box-shadow: 0 10px 28px rgba(0,0,0,0.28);
-            backdrop-filter: blur(6px);
-            opacity: 0;
-            transform: translate(-50%, 12px);
-            transition: opacity 0.35s ease, transform 0.35s ease;
-            pointer-events: none;
-            text-align: left;
-        }
-
-        .character-meta.visible {
-            opacity: 1;
-            transform: translate(-50%, 0);
-        }
-
-        .character-name {
-            font-size: 18px;
+            padding: 6px 14px;
+            margin: 0 auto 12px;
+            border-radius: 999px;
+            border: 1px solid rgba(212,175,55,0.5);
+            background: rgba(212,175,55,0.12);
             color: #f4e4c1;
+            font-size: 13px;
             letter-spacing: 2px;
         }
 
-        .character-hint {
-            margin-top: 4px;
-            font-size: 11px;
-            color: rgba(244,228,193,0.52);
-            line-height: 1.5;
-        }
-
-        #characterPortrait {
-            position: relative;
-            height: 100%;
-            max-width: 100%;
-            width: auto;
-            object-fit: contain;
-            object-position: bottom center;
-            opacity: 0;
-            z-index: 1;
-            pointer-events: none;
-            transition: opacity 0.8s ease, transform 0.65s ease, filter 0.65s ease;
-            transform: translate3d(18px, 28px, 0) scale(0.98);
-            filter: drop-shadow(-14px 22px 28px rgba(0,0,0,0.56));
-        }
-
-        #characterPortrait.visible {
-            opacity: 0.95;
-            transform: translate3d(0, 0, 0) scale(1);
-        }
-
-        @media (max-width: 1500px) {
-            .character-stage {
-                display: none;
-            }
+        .mobile-tip {
+            margin-top: 14px;
+            padding: 10px 14px;
+            border-radius: 10px;
+            border: 1px solid rgba(212,175,55,0.35);
+            background: rgba(212,175,55,0.08);
+            font-size: 13px;
+            line-height: 1.6;
+            color: rgba(244,228,193,0.85);
         }
 
         @media (max-width: 760px) {
+            body {
+                padding: 0;
+                background: #140d08;
+            }
+
+            .container {
+                max-width: none;
+                border: none;
+                border-radius: 0;
+                min-height: 100dvh;
+                padding: 0;
+                background: rgba(20, 13, 8, 0.98);
+            }
+
             #gameScreen {
-                padding: 14px;
+                position: static;
+                inset: auto;
+                min-height: 100dvh;
+                padding: max(12px, env(safe-area-inset-top)) 12px max(16px, env(safe-area-inset-bottom));
+                display: block;
+                overflow: visible;
             }
 
             .game-layout {
-                width: min(900px, calc(100vw - 28px));
+                width: 100%;
+                display: block;
             }
 
             .game-main {
-                padding: 20px;
+                padding: 16px;
+                border-width: 2px;
+                border-radius: 16px;
+                box-shadow: 0 8px 24px rgba(0,0,0,0.32);
             }
 
-            .character-stage {
-                display: none;
+            .title, .start-title {
+                font-size: 28px;
+                letter-spacing: 3px;
+            }
+
+            .subtitle, .start-desc {
+                font-size: 13px;
+                line-height: 1.7;
+            }
+
+            .stats {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 8px;
+            }
+
+            .stat-box {
+                padding: 10px 8px;
+            }
+
+            .stat-label {
+                font-size: 12px;
+            }
+
+            .stat-value {
+                font-size: 22px;
+            }
+
+            .info-bar {
+                font-size: 13px;
+                line-height: 1.6;
+            }
+
+            .event-area {
+                margin: 16px 0;
+                min-height: 0;
+                padding: 18px 16px;
+                border-radius: 14px;
+            }
+
+            .event-title {
+                font-size: 22px;
+                line-height: 1.4;
+            }
+
+            .event-desc {
+                font-size: 15px;
+                margin-bottom: 20px;
+                text-align: left;
+            }
+
+            .choices {
+                gap: 10px;
+            }
+
+            .choice-btn, .continue-btn, .game-btn, .council-btn {
+                min-height: 52px;
+                padding-top: 14px;
+                padding-bottom: 14px;
+                font-size: 16px;
+            }
+
+            .btn-group {
+                display: grid;
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+
+            #startScreen {
+                padding: max(20px, env(safe-area-inset-top)) 16px max(24px, env(safe-area-inset-bottom));
+            }
+
+            #startScreen .container, #gameOverScreen {
+                border-radius: 18px;
+            }
+
+            .mobile-tip {
+                font-size: 12px;
             }
         }
 
@@ -649,7 +681,7 @@
             inset: 0;
             width: 100vw; height: 100vh;
             margin: 0; border: none; border-radius: 0;
-            background: url('ui/background-image.png') center/cover no-repeat;
+            background: url('UI/background-image.PNG') center/cover no-repeat;
             display: flex;
             align-items: stretch;
             min-height: unset;
@@ -779,6 +811,8 @@
                 继承皇位，治理天下<br>
                 每个选择都将在世界留下痕迹
             </div>
+            <div class="mobile-badge">手机版界面</div>
+            <div class="mobile-tip">已针对手机屏幕压缩信息布局，并移除人物立绘区域，避免遮挡事件与选项。</div>
             <div class="btn-group">
                 <button class="game-btn" onclick="startGame()">开始游戏</button>
                 <button class="game-btn secondary" onclick="loadGame()">读取存档</button>
@@ -811,6 +845,14 @@
                     <div class="stat-box">
                         <div class="stat-label">寿命</div>
                         <div class="stat-value" id="health">100</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-label">局势</div>
+                        <div class="stat-value" id="chapterMobile">登基</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-label">时辰</div>
+                        <div class="stat-value" id="periodMobile">寅时</div>
                     </div>
                 </div>
 
@@ -849,15 +891,6 @@
     </div>
 </div>
 
-<aside id="characterLayer" class="character-stage" aria-hidden="true">
-    <div class="character-stage-inner">
-        <img id="characterPortrait" src="" alt="">
-        <div class="character-meta" id="characterMeta">
-            <div class="character-name" id="characterName"></div>
-            <div class="character-hint" id="characterHint"></div>
-        </div>
-    </div>
-</aside>
 
 <!-- Toast 容器（全局） -->
 <!-- Toast -->
@@ -1249,10 +1282,17 @@ function updateUI() {
     document.getElementById('day').textContent = s.day;
 
     const p = EngineConfig.PERIODS[s.period];
-    document.getElementById('period').textContent = p ? p.name : '?';
+    const periodText = p ? p.name : '?';
+    document.getElementById('period').textContent = periodText;
 
     const ch = kernel.getCurrentChapter();
-    document.getElementById('chapter').textContent = ch.name;
+    const chapterText = ch ? ch.name : '新君登基';
+    document.getElementById('chapter').textContent = chapterText;
+
+    const periodMobile = document.getElementById('periodMobile');
+    const chapterMobile = document.getElementById('chapterMobile');
+    if (periodMobile) periodMobile.textContent = periodText;
+    if (chapterMobile) chapterMobile.textContent = chapterText;
 
     // 状态标签
     renderStatusTags(s.statusEffects);
@@ -1380,111 +1420,21 @@ function getEventByTag(tag) {
 // ══ 事件区背景图切换 ══
 // 你的“场景图片库”：只管 scene → 图片
 const SCENE_BG = {
-  hall:      './ui/hall.jpg',        // 金銮殿/正殿
-  study:     './ui/study-room.png',  // 尚书房
-  military:  './ui/military.jpg',    // 军机厅/兵部
-  finance:   './ui/finance.jpg',     // 户部/库房议事
-  censorate: './ui/censorate.jpg',   // 都察院/审讯堂
-  works:     './ui/works.jpg',       // 工部/河道厅
-  garden:    './ui/garden.jpg',      // 御花园
-  bedroom:   './ui/bedroom.jpg',     // 寝宫
-  dining:    './ui/dining.jpg',      // 膳房/用膳
-  default:   './ui/study-room.png',
+  hall:      './UI/hall.jpg',        // 金銮殿/正殿
+  study:     './UI/study-room.PNG',  // 尚书房
+  military:  './UI/military.jpg',    // 军机厅/兵部
+  finance:   './UI/finance.jpg',     // 户部/库房议事
+  censorate: './UI/hall.jpg',   // 都察院/审讯堂
+  works:     './UI/study-room.PNG',       // 工部/河道厅
+  garden:    './UI/background-image.PNG',      // 御花园
+  bedroom:   './UI/background-image.PNG',     // 寝宫
+  dining:    './UI/finance.jpg',      // 膳房/用膳
+  default:   './UI/study-room.PNG',
 };
 
-// ── 人物半身像路径映射 ──
-const CHARACTER_PORTRAITS = {
-    doctor: './UI/characters/doctor.PNG',
-    envoy: './UI/characters/envoy.PNG',
-    concubine_li: './UI/characters/concubine_li.PNG',
-};
-
-const CHARACTER_LABELS = {
-    doctor: '太医',
-    minister: '大臣',
-    general: '将军',
-    envoy: '使臣',
-    censor: '御史',
-    eunuch: '太监',
-    concubine_li: '丽妃',
-    concubine_wang: '王妃',
-    concubine_zhang: '张妃',
-    concubine_zhao: '赵妃',
-    concubine_liu: '刘妃',
-    concubine_chen: '陈妃',
-    guard: '侍卫',
-    merchant: '商人',
-    scholar: '士子',
-};
-
-// ── 人物半身像控制（页面级） ──
-let _currentCharacter = null;
-
-function setCharacterStageMeta(characterId, hintText) {
-    const metaEl = document.getElementById('characterMeta');
-    const nameEl = document.getElementById('characterName');
-    const hintEl = document.getElementById('characterHint');
-    if (!metaEl || !nameEl || !hintEl) return;
-
-    if (!characterId) {
-        nameEl.textContent = '';
-        hintEl.textContent = '';
-        metaEl.classList.remove('visible');
-        return;
-    }
-
-    nameEl.textContent = CHARACTER_LABELS[characterId] || characterId;
-    hintEl.textContent = hintText || '';
-    metaEl.classList.add('visible');
-}
-
-function showCharacterPortrait(characterId) {
-    const el = document.getElementById('characterPortrait');
-    if (!el) return;
-    if (!characterId) {
-        hideCharacterPortrait();
-        return;
-    }
-
-    const src = CHARACTER_PORTRAITS[characterId];
-    if (!src) {
-        _currentCharacter = characterId;
-        el.classList.remove('visible');
-        el.src = '';
-        setCharacterStageMeta(characterId, '暂无立绘');
-        return;
-    }
-
-    setCharacterStageMeta(characterId, '');
-
-    // 同一人物不重复加载
-    if (_currentCharacter === characterId && el.classList.contains('visible')) return;
-    _currentCharacter = characterId;
-    el.classList.remove('visible');
-    el.src = src;
-    el.alt = characterId;
-    el.onerror = function() {
-        this.style.display = 'none';
-        setCharacterStageMeta(characterId, '立绘加载失败');
-    };
-    el.onload = function() {
-        this.style.display = '';
-        this.classList.add('visible');
-        setCharacterStageMeta(characterId, '');
-    };
-}
-
-function hideCharacterPortrait() {
-    const el = document.getElementById('characterPortrait');
-    if (!el) return;
-    _currentCharacter = null;
-    el.classList.remove('visible');
-    setCharacterStageMeta(null);
-    // 动画结束后清空 src
-    setTimeout(() => {
-        if (!_currentCharacter) { el.src = ''; el.style.display = ''; }
-    }, 600);
-}
+// ── 手机版移除人物立绘区域，保留接口避免事件渲染报错 ──
+function showCharacterPortrait() {}
+function hideCharacterPortrait() {}
 
 // 你的”玩法标签”仍然是 court/work/leisure/...：只管 tag → scene
 const TAG_TO_SCENE = {
@@ -2113,16 +2063,16 @@ function showGameOver(ending, days) {
         // 图片加载失败也要显示
         document.getElementById('startScreen').style.opacity = '1';
     };
-    img.src = 'ui/background-image.png';
+    img.src = 'UI/background-image.PNG';
 })();
 // ══ 背景图诊断 ══
 (function diagnoseBg() {
     const imgs = [
-        'ui/background-image.jpg',
-        'ui/study-room.jpg',
-        'ui/hall.jpg',
-        'ui/bedroom.jpg',
-        'ui/garden.jpg'
+        'UI/background-image.PNG',
+        'UI/study-room.PNG',
+        'UI/hall.jpg',
+        'UI/background-image.PNG',
+        'UI/background-image.PNG'
     ];
     imgs.forEach(src => {
         const img = new Image();
